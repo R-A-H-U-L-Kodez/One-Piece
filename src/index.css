@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-abyssal: #050505;
+  --color-lunar: #F4F4F5;
+  --color-nika: #D69465;
+  --color-crimson: #9A031E;
+
+  --font-display: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pan: pan 60s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pan {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-abyssal text-lunar font-body antialiased selection:bg-nika selection:text-abyssal overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-black tracking-tighter uppercase;
+  }
+
+  /* Custom One Piece Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-abyssal;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, var(--color-nika), var(--color-crimson));
+    @apply rounded-full border-2 border-abyssal;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-nika;
+  }
+}
+
+/* Glassmorphic Pill Button */
+.glass-pill {
+  @apply bg-lunar/10 backdrop-blur-xl border border-lunar/20 rounded-full px-8 py-4 flex items-center gap-3 transition-all duration-300 hover:bg-nika/90 hover:text-abyssal hover:border-nika hover:scale-105 active:scale-95 shadow-2xl shadow-black/50;
+}
+
+/* Character Card Expansion */
+.character-card {
+  @apply relative overflow-hidden bg-abyssal border border-lunar/10 transition-all duration-500 ease-in-out cursor-pointer h-full;
+}
+
+.character-card img {
+  @apply grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110;
+}
+
+.character-card::after {
+  @apply content-[''] absolute inset-0 bg-gradient-to-t from-abyssal to-transparent opacity-80;
+}
